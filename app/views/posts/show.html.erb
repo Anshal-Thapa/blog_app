@@ -1,0 +1,16 @@
+<h1><%= @post.title %></h1>
+<p><%= @post.body %></p>
+<small>
+    Posted <%= time_ago_in_words(@post.created_at) %> ago
+</small>
+
+<br><br>
+<%= link_to "Edit Post", edit_post_path(@post)%>
+<%= button_to "Delete", @post, method: :delete, data:{turbo_confirm: "Are you sure?"} %>
+<%= link_to "Back to Posts", posts_path%>
+
+<hr>
+<h2> <%= @post.comments.count %> Comments</h2>
+
+<%= render "comments/list", post: @post %>
+<%= render "comments/form", post: @post %>

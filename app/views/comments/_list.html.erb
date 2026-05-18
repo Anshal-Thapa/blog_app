@@ -1,0 +1,13 @@
+<% if post.comments.any? %>
+  <% post.comments.order(created_at: :desc).each do |comment| %>
+    <div>
+      <strong><%= comment.author %></strong>
+      <p><%= comment.body %></p>
+      <small><%= comment.created_at.strftime("%B %d, %Y") %></small>
+      <%= button_to "Delete", post_comment_path(post, comment), method: :delete, data: { turbo_confirm: "Are you sure?" } %>
+    </div>
+    <hr>
+  <% end %>
+<% else %>
+  <p>No comments yet. Be the first!</p>
+<% end %>

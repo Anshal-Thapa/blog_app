@@ -1,0 +1,15 @@
+<h3>Add a Comment</h3>
+
+<%= form_with model:[@post, @post.comments.new] do |form| %>
+  <div>
+    <%= form.label :author, "Your Name" %>
+    <%= form.text_field :author %>
+  </div>
+
+  <div>
+    <%= form.label :body, "Comment" %>
+    <%= form.text_area :body, rows: 4 %>
+  </div>
+
+  <%= form.submit "Post Comment" %>
+<% end %>
