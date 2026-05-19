@@ -2,6 +2,6 @@
 set -o errexit
 
 bundle install
-rails assets:precompile
-rails assets:clean
-rails db:migrate
+bundle exec rails assets:precompile
+bundle exec rails assets:clean
+bundle exec rails db:migrate
