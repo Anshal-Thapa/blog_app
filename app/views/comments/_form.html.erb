@@ -1,15 +1,16 @@
-<h3>Add a Comment</h3>
+<h3 class="text-base font-semibold mb-3">Add a Comment</h3>
 
 <%= form_with model:[@post, @post.comments.new] do |form| %>
   <div>
-    <%= form.label :author, "Your Name" %>
+    <%= form.label :author, "Your Name", class: "block text-sm font-medium text-gray-700 mb-1"%>
     <%= form.text_field :author %>
   </div>
 
   <div>
-    <%= form.label :body, "Comment" %>
-    <%= form.text_area :body, rows: 4 %>
+    <%= form.label :body, "Comment", class: "block text-sm font-medium text-gray-700 mb-1" %>
+    <%= form.text_area :body, rows: 3,
+        class: "w-full border border-gray-200 rounded px-3 py-2 text-sm focus:outline-none focus:border-gray-400" %>
   </div>
 
-  <%= form.submit "Post Comment" %>
+  <%= form.submit "Post Comment", class: "px-4 py-2 bg-gray-800 text-white text-sm rounded cursor-pointer hover:bg-gray-700"%>
 <% end %>

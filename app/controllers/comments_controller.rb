@@ -1,6 +1,6 @@
 class CommentsController < ApplicationController
+  before_action :authenticate, only: [:destroy]
   def create
-    Rails.logger.debug "PARAMS: #{params.inspect}"
     @post = Post.find(params[:post_id])
     @comment = @post.comments.new(comment_params)
     if @comment.save
@@ -21,5 +21,11 @@ class CommentsController < ApplicationController
 
   def comment_params
     params.expect(comment: [:author, :body])
+  end
+
+  def authenticate
+    authenticate_or_request_with_http_basic do |username, password|
+      username == "admin" && password == "admin"
+    end
   end
 end

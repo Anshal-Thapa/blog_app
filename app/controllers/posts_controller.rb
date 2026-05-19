@@ -1,6 +1,9 @@
 class PostsController < ApplicationController
+  before_action :authenticate, except: [ :index, :show ]
   def index
-    @posts = Post.order(created_at: :desc)
+    @query = params[:query]
+    @posts = Post.order(created_at: :desc).page(params[:page]).per(5)
+    @posts = @posts.where("title LIKE ?", "%#{@query}%") if @query.present?
   end
 
   def show
@@ -43,5 +46,11 @@ class PostsController < ApplicationController
 
   def post_params
     params.expect(post: [:title, :body])
+  end
+
+  def authenticate
+    authenticate_or_request_with_http_basic do |username, password|
+      username == "admin" && password == "admin"
+    end
   end
 end

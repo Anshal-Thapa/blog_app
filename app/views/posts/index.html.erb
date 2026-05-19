@@ -1,18 +1,34 @@
-<h1>Posts</h1>
+<div class="flex justify-between items-center mb-8">
+  <h1 class="text-2xl font-bold">All Posts</h1>
+</div>
 <%= link_to "New Post", new_post_path %>
 
+<%= form_with url: posts_path, method: :get do |f| %>
+  <div class="flex gap-2">
+    <%= f.label :query, "Search posts" %>
+    <%= f.text_field :query, value: @query, placeholder: "Search by title..." %>
+    <%= f.submit "Search" %>
+    <% if @query.present? %>
+      <%= link_to "Clear", posts_path %>
+    <% end %>
+  </div>
+<% end %>
+
 <% @posts.each do |post| %>
-    <div>
-        <h2>
+    <div class="mb-8 pb-8 border-b border-gray-100 last:border-0">
+        <h2 class="text-xl font-semibold mb-1">
             <%= link_to post.title, post%>
         </h2>
-        <p>
+        <p lass="text-gray-500 text-sm mb-2">
             <%= post.body.truncate(100) %>
         </p>
-        <small>
+        <small class="text-xs text-gray-400">
             Posted <%= time_ago_in_words(post.created_at) %> ago
         </small>
     </div>
     <hr>
 <% end %>
-  
+
+<div class="mt-6 text-sm text-gray-400">
+  <%= paginate @posts %>
+</div>

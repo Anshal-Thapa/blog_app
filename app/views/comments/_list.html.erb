@@ -1,13 +1,18 @@
 <% if post.comments.any? %>
-  <% post.comments.order(created_at: :desc).each do |comment| %>
-    <div>
-      <strong><%= comment.author %></strong>
-      <p><%= comment.body %></p>
-      <small><%= comment.created_at.strftime("%B %d, %Y") %></small>
-      <%= button_to "Delete", post_comment_path(post, comment), method: :delete, data: { turbo_confirm: "Are you sure?" } %>
-    </div>
-    <hr>
-  <% end %>
+  <div class="space-y-4 mb-8">
+    <% post.comments.order(created_at: :desc).each do |comment| %>
+      <div class="bg-gray-50 rounded p-4">
+        <div class="flex justify-between items-start">
+          <span class="text-sm font-medium text-gray-700"><%= comment.author %></span>
+          <span class="text-xs text-gray-400"><%= time_ago_in_words(comment.created_at) %> ago</span>
+        </div>
+        <p class="text-sm text-gray-600 mt-1"><%= comment.body %></p>
+        <%= button_to "Delete", post_comment_path(post, comment), method: :delete,
+            data: { turbo_confirm: "Are you sure?" },
+            class: "text-xs text-red-400 hover:text-red-600 bg-transparent border-0 cursor-pointer p-0 mt-2" %>
+      </div>
+    <% end %>
+  </div>
 <% else %>
-  <p>No comments yet. Be the first!</p>
+  <p class="text-sm text-gray-400 mb-8">No comments yet. Be the first!</p>
 <% end %>
